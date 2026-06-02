@@ -1,6 +1,5 @@
 -- =============================================
 --   SCAN SONG BY KAWARASTUDIO
---   Komprehensif Audio Scanner Roblox
 -- =============================================
 
 local Workspace = game:GetService("Workspace")
@@ -34,7 +33,7 @@ local function scanMusic(folder, location)
     end
 end
 
--- Scan berbagai lokasi
+-- Scan lokasi
 scanMusic(SoundService, "SoundService")
 scanMusic(Workspace, "Workspace")
 
@@ -46,7 +45,6 @@ for _, folderName in ipairs(commonFolders) do
     end
 end
 
--- Scan player (boombox/radio)
 for _, player in ipairs(Players:GetPlayers()) do
     pcall(function()
         if player.Character then
@@ -55,23 +53,23 @@ for _, player in ipairs(Players:GetPlayers()) do
     end)
 end
 
--- Output bersih
+-- Output
 if #foundSounds == 0 then
     print("Tidak ada audio yang sedang diputar.")
 else
+    print("=== HASIL SCAN ===")
     for _, s in ipairs(foundSounds) do
         local title = s.Title
         if title == "Sound" or title == "" or title == "Audio" then
             title = "Untitled"
         end
-        
         print(title)
         print("ID: " .. s.Id)
         print("────────────────────────")
     end
 end
 
--- Auto copy ke clipboard
+-- Copy ke clipboard (versi aman)
 local copyText = ""
 for _, s in ipairs(foundSounds) do
     local title = s.Title
